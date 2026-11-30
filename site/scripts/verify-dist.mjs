@@ -196,7 +196,7 @@ for (const page of PAGES) {
     if (archived) {
       const block = archived.replace(/<!--[\s\S]*?-->/g, '').match(/<div id="ImgAutoResponsive"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? '';
       // 正規化後逐字比結構：<p …>、</p>、&nbsp;、<img src>；舊站 img 的尺寸與 class 由其 JS 改掉，所以只留 src
-      const norm = (s) => s.replace(/<img[^>]*src="([^"]+)"[^>]*>/g, (_m, src) => `<img ${src.startsWith('/') ? src : '/' + src}>`)
+      const norm = (s) => s.replace(/<img[^>]*src="([^"]+)"[^>]*>/g, (_m, src) => `<img ${(src.startsWith('/') ? src : '/' + src).replace(/\.(png|jpe?g|webp)$/i, '')}>`)   // 不比副檔名：圖片瘦身後新站 src 可能是同名 webp
         .replace(/<p[^>]*>/g, '<p>').replace(/\s+/g, '').trim();
       const gotBlock = html.match(/<div id="ImgAutoResponsive"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? '';
       if (norm(block) !== norm(gotBlock)) fail(`${where}: DM block structure differs from archived page\n    old: ${norm(block).slice(0, 160)}\n    new: ${norm(gotBlock).slice(0, 160)}`);
