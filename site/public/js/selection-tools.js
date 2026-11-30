@@ -144,7 +144,31 @@
         window.addEventListener('afterprint', function () { document.body.classList.remove('printing-tool'); }, { once: true });
         window.print();
       });
-      if ($(g.contactBtn)) $(g.contactBtn).addEventListener('click', function () { location.href = '/' + lang + '/contact'; });
+      // 轉詢價（2026-11-30）：把這次輸入與算出的型號存起來，聯絡頁（contact-form.js）帶進留言欄，訪客可以再改
+      if ($(g.contactBtn)) $(g.contactBtn).addEventListener('click', function () {
+        try {
+          var lines = ['[Selection Tool] ' + location.origin + location.pathname, 'Unit: ' + g.unit];
+          if (form) form.querySelectorAll('input[type=number]').forEach(function (inp) {
+            if (inp.value === '' || inp.offsetParent === null) return;
+            var name = inp.id.replace(/^input_/, '').replace(/_PSI$/, '').replace(/_/g, ' ');
+            lines.push(name + ': ' + inp.value);
+          });
+          var res = $(g.result);
+          if (res) {
+            var sz = res.querySelector('.sel-result-size');
+            if (sz) lines.push(sz.textContent.trim());
+            res.querySelectorAll('.sel-result-table tr').forEach(function (tr) {
+              lines.push(tr.cells[0].textContent.trim() + ': ' + tr.cells[1].textContent.trim());
+            });
+            var multi = res.querySelector('.sel-result-multi');
+            if (multi) lines.push(multi.textContent.trim());
+          }
+          var rem = $(g.remark);
+          if (rem && rem.textContent) lines.push(rem.textContent.trim());
+          sessionStorage.setItem('aqInquiryPrefill', lines.join('\n'));
+        } catch (e) { /* 存不了就照舊只跳頁 */ }
+        location.href = '/' + lang + '/contact';
+      });
     });
   }
 

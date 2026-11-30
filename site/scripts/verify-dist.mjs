@@ -183,7 +183,7 @@ for (const page of PAGES) {
       const expectVariants = content.showModels ? models.length : 0;
       if ((group.hasVariant || []).length !== expectVariants) fail(`${where}: JSON-LD variants ${(group.hasVariant || []).length} != ${expectVariants}`);
     }
-    for (const e of content.edmImages || []) if (!html.includes(`src="${e.src}"`)) fail(`${where}: DM image ${e.src} not on page`);
+    for (const e of content.edmImages || []) if (!html.includes(`src="${e.src}"`) && !html.includes(`src="${e.src.replace(/\.(png|jpe?g)$/i, '.webp')}"`)) fail(`${where}: DM image ${e.src} not on page`);   // 圖片瘦身後 src 可能已改成同名 webp
     // 產品規格段落（DM 圖文字轉成網頁文字，src/data/edm-specs.json）：每個型號列與每項材質性能都要在頁面上
     const edm = edmSpecs.series[page.classic.id];
     if (edm) {
@@ -196,7 +196,7 @@ for (const page of PAGES) {
     if (archived) {
       const block = archived.replace(/<!--[\s\S]*?-->/g, '').match(/<div id="ImgAutoResponsive"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? '';
       // 正規化後逐字比結構：<p …>、</p>、&nbsp;、<img src>；舊站 img 的尺寸與 class 由其 JS 改掉，所以只留 src
-      const norm = (s) => s.replace(/<img[^>]*src="([^"]+)"[^>]*>/g, (_m, src) => `<img ${src.startsWith('/') ? src : '/' + src}>`)
+      const norm = (s) => s.replace(/<img[^>]*src="([^"]+)"[^>]*>/g, (_m, src) => `<img ${(src.startsWith('/') ? src : '/' + src).replace(/\.(png|jpe?g|webp)$/i, '')}>`)   // 不比副檔名：圖片瘦身後新站 src 可能是同名 webp
         .replace(/<p[^>]*>/g, '<p>').replace(/\s+/g, '').trim();
       const gotBlock = html.match(/<div id="ImgAutoResponsive"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? '';
       if (norm(block) !== norm(gotBlock)) fail(`${where}: DM block structure differs from archived page\n    old: ${norm(block).slice(0, 160)}\n    new: ${norm(gotBlock).slice(0, 160)}`);
