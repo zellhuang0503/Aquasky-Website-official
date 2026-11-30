@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/optimize-images.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "assets:copy": "node scripts/copy-archive-assets.mjs",
@@ -25,6 +25,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.6",
+    "sharp": "^0.35.6",
     "typescript": "^5.9.3",
     "wrangler": "^4.135.0"
   }

@@ -76,6 +76,10 @@ npm run check           # 型別與模板檢查
 
 內容檔有 schema（`src/content.config.ts`），欄位少了或型別錯，`npm run build` 會直接失敗。schema 只驗格式，不驗事實。
 
+## 圖片瘦身（2026-11-30）
+
+`npm run build` 會在 astro build 之後自動跑 `scripts/optimize-images.mjs`：dist 裡 30 KB 以上的 png／jpg 另產同名 `.webp`（品質 82、最寬 1920px），省 10% 以上才採用，並把 HTML 的 `<img src>`、背景圖 `url()` 與 CSS 改指到 webp；每頁第 3 張起沒寫 loading 的圖補 `loading="lazy"`。原圖仍在（og:image、JSON-LD、外部連結不變），`public/` 不動。轉檔快取在 `.cache/img/`（不進版控），第一次約需幾分鐘。要跳過：`SKIP_IMAGE_OPT=1`。verify 要在 build 之後跑（它檢查的是瘦身後的 dist）。
+
 ## 部署
 
 ### 預覽網址（2026-10-26 起上線）
