@@ -183,7 +183,7 @@ for (const page of PAGES) {
       const expectVariants = content.showModels ? models.length : 0;
       if ((group.hasVariant || []).length !== expectVariants) fail(`${where}: JSON-LD variants ${(group.hasVariant || []).length} != ${expectVariants}`);
     }
-    for (const e of content.edmImages || []) if (!html.includes(`src="${e.src}"`)) fail(`${where}: DM image ${e.src} not on page`);
+    for (const e of content.edmImages || []) if (!html.includes(`src="${e.src}"`) && !html.includes(`src="${e.src.replace(/\.(png|jpe?g)$/i, '.webp')}"`)) fail(`${where}: DM image ${e.src} not on page`);   // 圖片瘦身後 src 可能已改成同名 webp
     // 產品規格段落（DM 圖文字轉成網頁文字，src/data/edm-specs.json）：每個型號列與每項材質性能都要在頁面上
     const edm = edmSpecs.series[page.classic.id];
     if (edm) {
