@@ -24,6 +24,13 @@
   hp.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0';   // 不用 left:-9999px：阿拉伯文 RTL 頁往左超出會變成能橫向捲動
   form.appendChild(hp);
 
+  // 選型工具「轉詢價」帶過來的內容（selection-tools.js 存在 sessionStorage）：留言欄是空的才帶入，帶完就清掉
+  try {
+    var pre = sessionStorage.getItem('aqInquiryPrefill');
+    var area = form.querySelector('#t-area');
+    if (pre && area && !area.value) { area.value = pre + '\n\n'; sessionStorage.removeItem('aqInquiryPrefill'); }
+  } catch (e) { /* 沒有 sessionStorage 就不帶 */ }
+
   var token = '';
   var widgetId = null;
   window.__aqTurnstileReady = function () {
