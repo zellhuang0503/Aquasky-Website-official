@@ -6,7 +6,8 @@
 // 聯絡表單（worker/contact.mjs）：
 //   vars.CONTACT_MODE  preview＝檢查照做但不寄信（現在）；live＝寄信（正式上線時改）
 //   vars.CONTACT_TO    收件信箱，逗號分隔多個（Tiffany 2026-11-13 回「依照原本的」；黃老闆 2026-11-14 定：照用現在官網上 Frank 的信箱）
-//   vars.CONTACT_FROM  寄件人，網域要先在 Resend 驗證（aquaskyplus.com DNS 在梵亞手上，加 DKIM 紀錄即可）
+//   vars.CONTACT_FROM  寄件人，網域要先在 Resend 驗證。2026-12-01 起用梵亞已驗證的 vai-marketing.com：Resend 免費方案網域數已滿，
+//                      這封只是寄給 Frank 的通知信，reply_to 是訪客信箱，所以不另外為 aquaskyplus.com 付費。
 //   secrets（wrangler secret put）：TURNSTILE_SECRET_KEY、RESEND_API_KEY。本機用 .dev.vars（已在 .gitignore）。
 {
   "$schema": "node_modules/wrangler/config-schema.json",
@@ -23,6 +24,6 @@
   "vars": {
     "CONTACT_MODE": "preview",
     "CONTACT_TO": "frankwang@aquasky.com.tw",
-    "CONTACT_FROM": "AQUASKY Website <website@aquaskyplus.com>"
+    "CONTACT_FROM": "AQUASKY Website <aquasky@vai-marketing.com>"
   }
 }

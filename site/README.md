@@ -101,8 +101,8 @@ cd "E:\CascadeProjects\Aquasky Websit official\site"; npm run build; npx wrangle
 帳戶：留在梵亞 cloundflare1（黃老闆 2026-11-30 定案，aquaskyplus.com 網域就在這個帳戶，不另開溢康帳戶）。
 
 切換前（不影響線上，可先做）：
-1. **Turnstile**：Cloudflare 儀表板建 widget（hostnames：aquaskyplus.com、預覽網址），site key 填 `src/data/contact-form.json`，secret 用 `wrangler secret bulk` 存 `TURNSTILE_SECRET_KEY`。
-2. **Resend**：加 aquaskyplus.com 寄件網域，把它給的 DKIM／SPF 紀錄加到 Cloudflare DNS（不動既有 MX），驗證通過後存 `RESEND_API_KEY`。
+1. **Turnstile**（2026-12-01 完成）：widget「AQUASKY 聯絡表單」，site key 在 `src/data/contact-form.json`，secret 由黃老闆在 Cloudflare 後台（Workers → aquasky-site → Settings → Variables and Secrets）存成 `TURNSTILE_SECRET_KEY`。
+2. **Resend**（2026-12-01 完成）：免費方案網域數已滿，不加 aquaskyplus.com，改用梵亞已驗證的 vai-marketing.com 寄（`CONTACT_FROM`＝`AQUASKY Website <aquasky@vai-marketing.com>`，reply_to 是訪客信箱）；`RESEND_API_KEY` 同樣由黃老闆在後台存成 Secret。不需要動 aquaskyplus.com 的 DNS。
 3. 預覽站把 `CONTACT_MODE` 暫改 `live` 寄一封測試信，請 Frank 確認收到，再改回。
 4. 舊站最終快照：比對 11/27 之後舊站有沒有再改（溢康 12/5 起凍結舊站內容）。
 
