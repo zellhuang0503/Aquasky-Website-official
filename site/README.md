@@ -96,12 +96,26 @@ cd "E:\CascadeProjects\Aquasky Websit official\site"; npm run build; npx wrangle
 - 圖片 PDF 跟著 `dist/` 一起上傳（1,450 檔、427 MB；Workers 靜態資源上限 20,000 檔、單檔 25 MB，目前最大 8 MB）。wrangler 只上傳有變的檔，第一次 95 秒、之後幾秒。所以**不需要 R2**，也不需要 Workers Builds；要在雲端自動建置的話，封存資料夾不在 repo 裡，`assets:copy` 會沒東西可抄——先維持本機 deploy。
 - 預覽網址沒有密碼；靠 noindex 與不公開連結。要鎖的話可在 Cloudflare Zero Trust 加 Access 規則（Email OTP 給 Tiffany），再決定。
 
-### 正式上線前要做的
+### 正式切換步驟（目標 2026-12-09／10 切換、12/11 結案；每一步都要黃老闆同意才動）
 
-1. 帳戶歸屬（客戶名下或梵亞名下）待合約決定；若要搬帳戶，就是在新帳戶重跑一次 `wrangler deploy`。
-2. 建置改 `SITE_STAGE=production`（拿掉 PREVIEW 條與 noindex、載 GA），`wrangler.jsonc` 加 `routes`（aquaskyplus.com/*），並逐項解除舊 `aquasky-edge-aeo` Worker 的路由（規劃 §13）。
-3. 舊網址 301 轉址已在 `worker/redirects.mjs`（2026-11-05），掛上正式網域時自動生效；切換後抽查 `aquaskyplus.com/PUMPLUS.php`、`news-detail.php?sid=82&lang=en` 等有沒有 301 到新頁。
-4. 聯絡表單切成正式：`wrangler.jsonc` 的 `CONTACT_MODE` 改 `live`、`CONTACT_TO`（2026-11-14 已填 frankwang@aquasky.com.tw，照舊站）、Turnstile 真金鑰、Resend 金鑰與寄件網域（下一節）。
+帳戶：留在梵亞 cloundflare1（黃老闆 2026-11-30 定案，aquaskyplus.com 網域就在這個帳戶，不另開溢康帳戶）。
+
+切換前（不影響線上，可先做）：
+1. **Turnstile**：Cloudflare 儀表板建 widget（hostnames：aquaskyplus.com、預覽網址），site key 填 `src/data/contact-form.json`，secret 用 `wrangler secret bulk` 存 `TURNSTILE_SECRET_KEY`。
+2. **Resend**：加 aquaskyplus.com 寄件網域，把它給的 DKIM／SPF 紀錄加到 Cloudflare DNS（不動既有 MX），驗證通過後存 `RESEND_API_KEY`。
+3. 預覽站把 `CONTACT_MODE` 暫改 `live` 寄一封測試信，請 Frank 確認收到，再改回。
+4. 舊站最終快照：比對 11/27 之後舊站有沒有再改（溢康 12/5 起凍結舊站內容）。
+
+切換當天：
+5. `wrangler.jsonc`：`CONTACT_MODE: live`，加 `routes`（`aquaskyplus.com/*`、`www.aquaskyplus.com/*`）。
+6. `$env:SITE_STAGE='production'; npm run build; npm run verify`（production 階段沒有 PREVIEW 條與 noindex、載 GA、`robots.txt` 開放並指到 sitemap）。
+7. 解除舊 `aquasky-edge-aeo` Worker 掛在 aquaskyplus.com 的路由（規劃 §13），再 `npx wrangler deploy`。
+8. 驗收：六語首頁 200、`/robots.txt`、`/sitemap-index.xml`、舊網址 301（`/PUMPLUS.php`、`news-detail.php?sid=82&lang=en`）、表單真的寄到、GA 即時報表有流量、頁面原始碼沒有 noindex。
+9. GSC 提交 sitemap（需溢康開權限）。
+
+退回方法：把 routes 拿掉重新 deploy、把舊 AEO Worker 路由加回去，流量就回舊站（舊主機不關，至少保留到驗收後一個月）。
+
+產品／配件明細 96 頁的 Product 結構化資料已由新站自己輸出（2026-11-30，`LegacyPage.astro`），不再靠舊 AEO Worker 注入。
 
 ## 聯絡表單與舊網址轉址（`worker/`，2026-11-05）
 

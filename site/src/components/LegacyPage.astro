@@ -5,6 +5,7 @@ import type { CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { type Lang, t } from '../lib/i18n';
 import { nav } from '../lib/data';
+import brand from '../data/brand.json';
 import selectionTools from '../data/selection-tools.json';
 import contactForm from '../data/contact-form.json';
 
@@ -41,8 +42,27 @@ if (page.neutral && page.path.startsWith('/download/')) crumb = [{ name: labelOf
 if (!crumb.length) crumb = [{ name: c.h1, path: page.path }];
 const breadcrumbs = [{ name: d.common.breadcrumbHome, path: '' }, ...crumb];
 const image = page.assets.find((a) => /\.(png|jpe?g|webp)$/i.test(a));
+// 產品／配件明細頁的 Product 結構化資料（2026-11-30）。舊站這 96 頁的 Product 是 aquasky-edge-aeo Worker 在邊緣注入的，
+// 切換後 Worker 解除就沒了，所以新站自己輸出。只用頁面上本來就有的資訊（品名、型號、描述、主圖、系列），沒有價格所以不放 offers。
+const jsonLd: Record<string, unknown>[] = [...c.legacyJsonLd];
+if (detail && !jsonLd.some((n) => n['@type'] === 'Product')) {
+  const url = `${brand.url}/${lang}${page.path}`;
+  const model = detail[1] === 'products-det' ? page.path.split('/').pop() : undefined;
+  jsonLd.push({
+    '@type': 'Product',
+    '@id': `${url}#product`,
+    name: c.h1,
+    description: c.seo.description,
+    url,
+    ...(image ? { image: `${brand.url}${image}` } : {}),
+    ...(model ? { sku: model, mpn: model, model } : {}),
+    category: crumb[1]?.name,
+    brand: { '@type': 'Brand', name: brand.brand },
+    manufacturer: { '@id': `${brand.url}/#organization` },
+  });
+}
 ---
-<Base lang={lang} title={c.seo.title} description={c.seo.description} path={page.path} image={image} jsonLd={c.legacyJsonLd} breadcrumbs={breadcrumbs} bootstrap={page.bootstrap} extraCss={page.extraCss} headStyle={page.legacyCss} noLangPrefix={page.neutral} alternates={page.neutral ? [] : page.langs}>
+<Base lang={lang} title={c.seo.title} description={c.seo.description} path={page.path} image={image} jsonLd={jsonLd} breadcrumbs={breadcrumbs} bootstrap={page.bootstrap} extraCss={page.extraCss} headStyle={page.legacyCss} noLangPrefix={page.neutral} alternates={page.neutral ? [] : page.langs}>
   {!c.hasVisibleH1 && <h1 class="visually-hidden">{c.h1}</h1>}
   <Fragment set:html={c.bodyHtml} />
   {page.calculator && (
