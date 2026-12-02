@@ -227,4 +227,5 @@ cd "E:\CascadeProjects\Aquasky Websit official\site"; npm run build; npx wrangle
   - PUMPLUS（26 頁）、MEGA-PLUS（15 頁，MEGA-2 沒有新圖維持原樣）、RO-PLUS（11 頁）明細頁規格區的圖換成單純工程圖（客戶 PDF 轉 PNG，拿掉合在圖上的認證標誌），並補 alt。檔名 `/upfile/Images/<PUMPLUS|MEGA|ROT>/20261202_<型號>-drawing.png`。
   - 舊站 sitemap 裡有一個列表沒連到的 ar 網址 `/ar/news-detail/EXHIBITIONS/ish-2025-aquasky-189`（同一篇在列表上是 `ish-2025-189`）；新站用 `public/_redirects`（Cloudflare 靜態資源轉址）301 到 `ish-2025-189`。
   - ROT-28 認證依 Tiffany 2026-12-02 LINE：CE、ISO 9001、NSF/ANSI 372（沒有 NSF 58）；型錄已含 ROT-28。
+  - 新增產業新知「Water stress reshaping data center」六語（舊站 2026-11 之後才上、不在 sitemap；以 2026-12-02 抓的列表頁與內文匯入）。舊站內文用 5 個 `<h1>` 當小標，新站改成 `<h2>`，讓頁面只有一個 `<h1>`；純文字不變，verify 照樣逐字比。
 
