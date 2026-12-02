@@ -1,5 +1,5 @@
 {
-  "_note": "主選單結構，照舊站 2026-10-22 封存的 en 頁：COMPANY（含 SELECTION TOOLS）、PRODUCTS（PRODUCTS 連結、分隔線、RESIDENTIAL、COMMERCIAL、ACCESSORIES-PLUS、SELECTION TOOLS）、NEWS、VIDEOS、DOWNLOAD、FAQ、CONTACT、LANGUAGE。path 是語系後面的路徑。label 文字在 src/i18n/<lang>.json 的 nav 下。langs 只在列出的語系出現（舊站 zh 多一個「ESG產品」連到 SOLAR-PLUS）。",
+  "_note": "2026-12-02 Tiffany Email「網站修改內容 20261202」：PRODUCTS 下加「貨櫃裝載計算工具」(containerCalculator)、COMMERCIAL 子選單 GIGA-PLUS 移到 MEGA-PLUS 後面。以下為原說明：主選單結構，照舊站 2026-10-22 封存的 en 頁：COMPANY（含 SELECTION TOOLS）、PRODUCTS（PRODUCTS 連結、分隔線、RESIDENTIAL、COMMERCIAL、ACCESSORIES-PLUS、SELECTION TOOLS）、NEWS、VIDEOS、DOWNLOAD、FAQ、CONTACT、LANGUAGE。path 是語系後面的路徑。label 文字在 src/i18n/<lang>.json 的 nav 下。langs 只在列出的語系出現（舊站 zh 多一個「ESG產品」連到 SOLAR-PLUS）。",
   "items": [
     {
       "key": "company",
@@ -29,17 +29,18 @@
           "children": [
             { "key": "LQCOL-PLUS", "path": "/LQCOL-PLUS" },
             { "key": "MEGA-PLUS", "path": "/MEGA-PLUS" },
+            { "key": "GIGA-PLUS", "path": "/GIGA-PLUS" },
             { "key": "SOLAR-PLUS", "path": "/SOLAR-PLUS" },
             { "key": "SUPREME-PLUS", "path": "/supreme" },
             { "key": "DL-TANK", "path": "/dl-ce" },
-            { "key": "ASME-TANK", "path": "/asme-ht" },
-            { "key": "GIGA-PLUS", "path": "/GIGA-PLUS" }
+            { "key": "ASME-TANK", "path": "/asme-ht" }
           ]
         }
       ],
       "children": [
         { "key": "ACCESSORIES-PLUS", "path": "/accessories" },
         { "key": "selectionTools", "path": "/sel_tools" },
+        { "key": "containerCalculator", "path": "/sel_unit_container" },
         { "key": "esg", "path": "/SOLAR-PLUS", "langs": ["zh"] }
       ]
     },
