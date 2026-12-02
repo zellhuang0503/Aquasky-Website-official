@@ -255,7 +255,13 @@ for (const page of PAGES) {
       at = i + 1;
     }
   }
-  if ((page.legacy && !page.legacy.textSource) || page.newsList || page.newsArticle) {
+  if (page.legacy?.newPage) {
+    if (archivedPage(page.code, page.legacy.path)) fail(`${where}: marked newPage but the archive has this page (compare against the archive instead)`);
+    // 新站新增頁（舊站沒有）：封存比不到，改查客戶給的規格字串都在 <main> 純文字裡
+    const mainText = (html.match(/<main id="main">([\s\S]*?)<\/main>/)?.[1] ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    for (const t of page.legacy.newPage.mustContain) if (!mainText.includes(t)) fail(`${where}: new page missing required text「${t}」(${page.legacy.newPage.source.slice(0, 40)})`);
+  }
+  if ((page.legacy && !page.legacy.textSource && !page.legacy.newPage) || page.newsList || page.newsArticle) {
     // 照抄型：<main> 的純文字要跟封存舊頁 </header>…<footer 之間的純文字一字不差
     const archived = archivedPage(page.code, page.legacy ? page.legacy.path : page.path);
     if (!archived) fail(`${where}: archived page not found for text comparison`);
@@ -306,7 +312,7 @@ for (const css of ['/css/style.css', '/css/a-hover.css', '/css/series_content.cs
   }
   if (missing.size) fail(`${css} references ${missing.size} missing file(s): ${[...missing].join(', ')}`);
 }
-const comparedUrls = new Set(PAGES.filter((p) => (p.legacy && !p.legacy.textSource) || p.newsList || p.newsArticle).map((p) => p.url));
+const comparedUrls = new Set(PAGES.filter((p) => (p.legacy && !p.legacy.textSource && !p.legacy.newPage) || p.newsList || p.newsArticle).map((p) => p.url));
 for (const e of clientTextEdits) for (const u of e.pages) if (!comparedUrls.has(u)) fail(`client-text-edits.json: ${u} is not a text-compared page (typo or stale entry?)`);
 if (existsSync(join(dist, 'sitemap-index.xml'))) console.log('✓ sitemap-index.xml');
 else fail('sitemap-index.xml missing');

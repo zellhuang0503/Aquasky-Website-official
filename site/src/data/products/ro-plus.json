@@ -1,5 +1,5 @@
 {
-  "_note": "語系無關的產品資料，從 2026-10-22 封存的 /en/RO-PLUS 抄出；型號清單與圖片未經客戶重新核對。legacyCss 是舊頁的 <style>，照抄只改成絕對路徑。改型號只改這裡。",
+  "_note": "語系無關的產品資料，從 2026-10-22 封存的 /en/RO-PLUS 抄出；型號清單與圖片未經客戶重新核對。legacyCss 是舊頁的 <style>，照抄只改成絕對路徑。改型號只改這裡。 2026-12-02 Tiffany Email：新增 ROT-28（100L/28gal）、ROT-20 列表圖換成產品照（原本是工程圖）。",
   "id": "ro-plus",
   "series": "RO-PLUS",
   "path": "/RO-PLUS",
@@ -86,8 +86,16 @@
           "volumeText": "Liter 80 / Gal 20",
           "volumeL": 80,
           "volumeGal": 20,
-          "image": "/upfile/Images/ROT/20250923_aquasky_rot-20.png",
+          "image": "/upfile/Images/ROT/20261202_ROT-20-500x714.jpg",
           "detailPath": "/products-det/ro-plus/ROT-20"
+        },
+        {
+          "model": "ROT-28",
+          "volumeText": "Liter 100 / Gal 28",
+          "volumeL": 100,
+          "volumeGal": 28,
+          "image": "/upfile/Images/ROT/20261202_ROT-28-500x714.jpg",
+          "detailPath": "/products-det/ro-plus/ROT-28"
         },
         {
           "model": "ROT-34",
@@ -131,6 +139,8 @@
     "/upfile/Images/ROT/20231114_ROT-PLUS-DM-Ru_231105-1.jpg",
     "/upfile/Images/ROT/20231114_ROT-PLUS-DM-Ru_231105-2.jpg",
     "/upfile/Images/ROT/20240105_AQUASKY_ROT-PLUS-DM-Ar_231220-1.jpg",
-    "/upfile/Images/ROT/20240105_AQUASKY_ROT-PLUS-DM-Ar_231220-2.jpg"
+    "/upfile/Images/ROT/20240105_AQUASKY_ROT-PLUS-DM-Ar_231220-2.jpg",
+    "/upfile/Images/ROT/20261202_ROT-20-500x714.jpg",
+    "/upfile/Images/ROT/20261202_ROT-28-500x714.jpg"
   ]
 }

@@ -14,7 +14,7 @@
 | 同上 7 頁的 `/zh/…` | 同上 | 舊站中文原文；**照舊站沒有型號清單**，7 頁都放舊站的兩張 DM 大圖（照舊站 JS 的行為用 img-responsive：圖比欄寬就滿版，比欄窄就原尺寸置中）；DM 區塊的段落與空段落結構照舊站保存在 `edmHtml` |
 | `/en`、`/zh` 的 supreme、dl-ce、asme-ht、GIGA-PLUS、accessories | `src/pages/[lang]/[page].astro` → `LegacyPage.astro`（照抄模板） | 舊站主體 HTML 整段照抄，verify 會把頁面純文字跟封存逐字比 |
 | `/en`、`/zh` 的 products、about、feature、certification、FAQ、contact、downloadpage、sel_tools | 同上（照抄模板） | 同上。contact 表單 HTML 照舊站（拿掉 PHP 驗證碼列與隱藏欄位），送出打 `/api/contact`（Worker＋Turnstile，見「聯絡表單與舊網址轉址」）；sel_tools 只是入口頁，三個計算器另做 |
-| `/en/products-det/<series>/<model>` 90 頁、`/en/accessories-det/<item>` 6 頁（舊站只有英文版；中文系列頁照舊站沒有型號清單，不連明細） | `src/pages/[lang]/products-det/[series]/[model].astro`、`[lang]/accessories-det/[item].astro` → `LegacyPage.astro`（照抄模板，`langs: ['en']`） | 主體照抄，verify 逐字比。匯入時拿掉 Google 翻譯殘留的 `<font>` 包裝（90 頁合計 6 萬多個、單頁最多約 1,100 個；APT-3 從 57 KB 變 15 KB）；配件頁「<<back」改連 `/en/accessories`；YouTube iframe 保留；hreflang 只列 en；麵包屑 首頁›產品系列›該系列›型號 |
+| `/en/products-det/<series>/<model>` 91 頁（90 頁照抄舊站＋2026-12-02 新增 ROT-28）、`/en/accessories-det/<item>` 6 頁（舊站只有英文版；中文系列頁照舊站沒有型號清單，不連明細） | `src/pages/[lang]/products-det/[series]/[model].astro`、`[lang]/accessories-det/[item].astro` → `LegacyPage.astro`（照抄模板，`langs: ['en']`） | 主體照抄，verify 逐字比。匯入時拿掉 Google 翻譯殘留的 `<font>` 包裝（90 頁合計 6 萬多個、單頁最多約 1,100 個；APT-3 從 57 KB 變 15 KB）；配件頁「<<back」改連 `/en/accessories`；YouTube iframe 保留；hreflang 只列 en；麵包屑 首頁›產品系列›該系列›型號 |
 | `/en/sel_unit_ps`、`/en/sel_unit_vsd`、`/en/sel_unit_thermal`（zh 同）選型計算器 3 個 | `src/pages/[lang]/[page].astro` → `LegacyPage.astro`（照抄模板，`calculator: ps/vsd/thermal`）＋ `public/js/selection-tools.js` ＋ `src/data/selection-tools.json` | 表單 HTML 照抄舊站；計算從舊站的 jQuery＋AJAX（select_api*.php）改成純 JS 在瀏覽器算，算式照溢康 2022-04-13 文件（`官網改版說明文件/05-舊站資料擷取/selection-tools-原始算式/README.md`），型號對照照 2020 Excel。`npm run test:tools` 跑公式單元測試 |
 | `/en/certification-page/<slug>`、`/zh/…` 6 張認證（iso-9001-eurocert、kc-korea、acs-france、wras-uk、watermark-australia、psb-singapore） | `src/pages/[lang]/certification-page/[slug].astro` → `LegacyPage.astro`（照抄模板） | 舊站是 `certification_page.php?sid=N`（查詢字串，靜態站做不了），封存也沒抓到；10/25 從線上抓（`migration-2026-10-22/live-2026-10-25/`，索引用新網址當 key）。wras-uk（sid=8）舊站有頁但總覽沒連，Tiffany 2026-11-20 要求補上，11/26 抓到 `live-2026-11-26/`。title／description 是 Tiffany 11/20 給的英文，zh 由梵亞照意思翻。認證頁的「CERTIFICATION LINK」匯入時改連新網址；切換時舊網址要 Worker 轉址 |
 | `/en/sel_unit_container`（六語）貨櫃裝載計算工具（2026-11-27 新增，舊站沒有） | `src/pages/[lang]/sel_unit_container.astro` ＋ `public/js/container-calculator.js` ＋ `src/data/container-calculator.json` | 依溢康 2026-11-23 Excel「AQUASKY PRESSURE TANK Container Capacity calculator」：輸入立式 20 種、臥式 6 種容量的數量，算總材積（CUF）、總重、20GP／40GP／40HQ 裝載率（建議 85%），並建議最小可裝的貨櫃。Excel 數字疑點 4 項記在該檔 `dataQuestions`（待 Tiffany，Google 文件 152CG…）。外觀沿用選型工具頁；sel_tools 入口加第 4 顆按鈕（client-text-edits 有登記）。文字六語都是 draft-ai。`npm run test:tools` 驗算 |
@@ -217,3 +217,12 @@ cd "E:\CascadeProjects\Aquasky Websit official\site"; npm run build; npx wrangle
 - 預覽版頁頂有黃色 PREVIEW 條，正式版沒有。
 
 已還原成跟舊站一樣、不再是差異的：產品列區塊在深色區內（白字白框）；首頁米色底、公司名 44pt、字標原尺寸、輪播一次一張；選單結構（SELECTION TOOLS 只在下拉裡、ACCESSORIES 是 PRODUCTS 直屬、zh 多 ESG產品）、選單 padding、logo 尺寸；結構圖標示照舊站斷行、無冒號；規格表數字照舊站原字串（`14` 不是 `14.0`）；中文選單、認證說明、頁尾地址一字不差；正文粗體（`**…**` 記號）。
+
+- **2026-12-02 依 Tiffany Email「網站修改內容 20261202」：**
+  - 8 個中文經典系列頁與 /zh/GIGA-PLUS、/zh/supreme、/zh/dl-ce、/zh/asme-ht 的橫幅 h1 換成客戶指定名稱（例：PUMPLUS 泵浦壓力桶 (10BAR)）；`<title>` 刻意不變。/en/GIGA-PLUS 標題、副標、表頭統一寫 GIGA-PLUS PRESSURE TANK (25BAR)。照抄頁的改字列在 client-text-edits.json。
+  - /zh/certification 11 段認證說明換成溢康重新提供的中文（標題不變）。
+  - 選單：COMMERCIAL 的 GIGA-PLUS 移到 MEGA-PLUS 後面；PRODUCTS 下加「貨櫃裝載計算工具」（選擇工具頁的第 4 個按鈕保留）。貨櫃工具數量欄改 Qty (PCS)（各語系加「顆／pcs」），溢康統一 1 顆 1 箱。
+  - 新增 /en/products-det/ro-plus/ROT-28（舊站沒有，`src/data/pages` 標 `newPage`：verify 不比封存，改查客戶規格字串；封存若有同網址舊頁就算失敗）。版型與文案照 ROT-20 改寫，status draft-ai。RO-PLUS 列表多 ROT-28。
+  - ROT-20 列表與明細主圖從工程圖換成產品照。
+  - PUMPLUS（26 頁）、MEGA-PLUS（15 頁，MEGA-2 沒有新圖維持原樣）、RO-PLUS（11 頁）明細頁規格區的圖換成單純工程圖（客戶 PDF 轉 PNG，拿掉合在圖上的認證標誌），並補 alt。檔名 `/upfile/Images/<PUMPLUS|MEGA|ROT>/20261202_<型號>-drawing.png`。
+

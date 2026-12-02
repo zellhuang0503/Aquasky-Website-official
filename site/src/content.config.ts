@@ -183,6 +183,8 @@ const pages = defineCollection({
     calculator: z.enum(['ps', 'vsd', 'thermal']).optional(),
     /** 內文已換成客戶給的新版（不是舊站照抄）：verify 改跟這個資料夾的翻譯檔比，不跟封存比。目前只有 FAQ（2026-11-26 版） */
     textSource: z.string().optional(),
+    /** 新站新增、舊站沒有的頁（封存裡比不到）：verify 不跟封存比，改檢查 mustContain 的每個字串（客戶給的規格數字）都在頁面純文字裡。source 寫客戶來源 */
+    newPage: z.object({ source: z.string().min(10), mustContain: z.array(z.string().min(1)).min(1) }).optional(),
     assets: z.array(z.string()),
     dataQuestions: z.array(z.string()),
   }),
