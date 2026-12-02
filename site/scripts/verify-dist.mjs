@@ -256,6 +256,7 @@ for (const page of PAGES) {
     }
   }
   if (page.legacy?.newPage) {
+    if (archivedPage(page.code, page.legacy.path)) fail(`${where}: marked newPage but the archive has this page (compare against the archive instead)`);
     // 新站新增頁（舊站沒有）：封存比不到，改查客戶給的規格字串都在 <main> 純文字裡
     const mainText = (html.match(/<main id="main">([\s\S]*?)<\/main>/)?.[1] ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
     for (const t of page.legacy.newPage.mustContain) if (!mainText.includes(t)) fail(`${where}: new page missing required text「${t}」(${page.legacy.newPage.source.slice(0, 40)})`);
