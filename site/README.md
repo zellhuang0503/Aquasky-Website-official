@@ -96,7 +96,7 @@ cd "E:\CascadeProjects\Aquasky Websit official\site"; npm run build; npx wrangle
 - 圖片 PDF 跟著 `dist/` 一起上傳（1,450 檔、427 MB；Workers 靜態資源上限 20,000 檔、單檔 25 MB，目前最大 8 MB）。wrangler 只上傳有變的檔，第一次 95 秒、之後幾秒。所以**不需要 R2**，也不需要 Workers Builds；要在雲端自動建置的話，封存資料夾不在 repo 裡，`assets:copy` 會沒東西可抄——先維持本機 deploy。
 - 預覽網址沒有密碼；靠 noindex 與不公開連結。要鎖的話可在 Cloudflare Zero Trust 加 Access 規則（Email OTP 給 Tiffany），再決定。
 
-### 正式切換步驟（目標 2026-12-09／10 切換、12/11 結案；每一步都要黃老闆同意才動）
+### 正式切換步驟（2026-12-03 10:35 已完成切換，Version c64a7108；舊 AEO 路由備份在裝置 _claude_sync\routes-before-switch-20261203.json）
 
 帳戶：留在梵亞 cloundflare1（黃老闆 2026-11-30 定案，aquaskyplus.com 網域就在這個帳戶，不另開溢康帳戶）。
 

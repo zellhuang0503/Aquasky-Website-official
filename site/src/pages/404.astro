@@ -1,11 +1,11 @@
 ---
-// 404：預覽期很多選單連到的頁面還沒搬，會落到這裡。
+// 404：找不到的網址（舊站 .php 由 worker 轉址，其餘落到這裡）。
 import Base from '../layouts/Base.astro';
 ---
-<Base lang="en" title="Page not found | AQUASKY" description="The page you are looking for is not available on the AQUASKY website preview yet. Go back to the home page or the product line." path="/404" noindex>
+<Base lang="en" title="Page not found | AQUASKY" description="The page you are looking for could not be found on the AQUASKY website. Go back to the home page or browse our product lines." path="/404" noindex>
   <div class="container notfound">
     <h1>Page not found · 找不到頁面</h1>
-    <p>This page has not been moved to the new site yet. 這一頁還沒搬到新站。</p>
+    <p>The page you are looking for does not exist or has moved. 您要找的頁面不存在或已移動。</p>
     <p><a class="btn btn-link" href="/en">English home</a> <a class="btn btn-link" href="/zh">中文首頁</a></p>
   </div>
 </Base>
