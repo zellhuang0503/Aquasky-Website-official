@@ -39,7 +39,6 @@
   "assets": [
     "/upfile/Images/ROT/20261202_ROT-28-500x714.jpg",
     "/uploads/certification/20260917_092524_c629b77945.png",
-    "/uploads/certification/20260917_092503_3a079d1776.png",
     "/uploads/certification/20260917_092433_699f168cf1.png",
     "/uploads/certification/20260917_092210_ba52435792.png",
     "/upfile/Images/ROT/20261202_ROT-28-drawing.png",
@@ -48,7 +47,7 @@
     "/images/products-line.png"
   ],
   "dataQuestions": [
-    "ROT-28 頁的認證圖示（CE、NSF 58、Eurocert、NSF/ANSI 372）與內文認證說法照 ROT-20 頁沿用；請溢康確認 ROT-28 是否都有這些認證，以及下載區的 ROT-PLUS 型錄 PDF（P_30_46_20260526152606.pdf）是否含 ROT-28。",
-    "說明文字（Overview、FAQ Q1）由梵亞依 ROT-20 頁改寫，待溢康看過。"
+    "【已答，Tiffany 2026-12-02 LINE】ROT-28 認證放 CE、ISO 9001、NSF/ANSI 372（沒有 NSF 58）；RO-PLUS 型錄已含 ROT-28，不用更新。",
+    "說明文字（Overview、FAQ Q1）由梵亞依 ROT-20 頁改寫。"
   ]
 }

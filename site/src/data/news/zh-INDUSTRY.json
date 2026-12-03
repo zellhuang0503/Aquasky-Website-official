@@ -40,6 +40,7 @@
     }
   ],
   "order": [
+    "water-stress-reshaping-data-center-aquasky-ch",
     "aquasky-vertical-horizontal-pressure-tank-ch",
     "world-temp-peak-warming-aquasky-ch",
     "reshaping-potable-water-systems-ch",
