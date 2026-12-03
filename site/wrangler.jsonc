@@ -1,7 +1,7 @@
 // Cloudflare Workers 設定：把 Astro 產出的 dist/ 當靜態網站部署（Workers Static Assets），外加一支小 Worker（worker/index.mjs）
 // 只接 run_worker_first 列的路徑：聯絡表單 API、舊站 .php 網址與兩個無語系前綴網址的 301 轉址；其餘請求不經 Worker、直接回靜態檔。
 // 2026-12-03 正式切換：掛上 aquaskyplus.com 與 www 的 routes（舊 aquasky-edge-aeo Worker 路由已解除）；
-// 預覽網址 <name>.<account>.workers.dev 照樣可用。退回：拿掉 routes 重新 deploy、把舊 AEO Worker 路由加回去。
+// 正式上線後關閉 workers.dev 預覽網址（避免與正式站重複內容）；要再開預覽改 workers_dev: true。退回：拿掉 routes 重新 deploy、把舊 AEO Worker 路由加回去。
 //
 // 聯絡表單（worker/contact.mjs）：
 //   vars.CONTACT_MODE  preview＝檢查照做但不寄信；live＝寄信（2026-12-03 正式上線起）
@@ -21,6 +21,7 @@
     "html_handling": "auto-trailing-slash",
     "run_worker_first": ["/api/*", "/*.php", "/LQCOL-PLUS", "/certification"]
   },
+  "workers_dev": false,
   "routes": [
     { "pattern": "aquaskyplus.com/*", "zone_name": "aquaskyplus.com" },
     { "pattern": "www.aquaskyplus.com/*", "zone_name": "aquaskyplus.com" }
