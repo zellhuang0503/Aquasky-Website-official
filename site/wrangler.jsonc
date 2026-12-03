@@ -1,10 +1,10 @@
 // Cloudflare Workers 設定：把 Astro 產出的 dist/ 當靜態網站部署（Workers Static Assets），外加一支小 Worker（worker/index.mjs）
 // 只接 run_worker_first 列的路徑：聯絡表單 API、舊站 .php 網址與兩個無語系前綴網址的 301 轉址；其餘請求不經 Worker、直接回靜態檔。
-// 正式網域 aquaskyplus.com 先不掛（舊站與 aquasky-edge-aeo Worker 還在線上）；
-// 預覽用 <name>.<account>.workers.dev，切換時再加 routes 並逐項解除舊 AEO Worker 的路由。
+// 2026-12-03 正式切換：掛上 aquaskyplus.com 與 www 的 routes（舊 aquasky-edge-aeo Worker 路由已解除）；
+// 預覽網址 <name>.<account>.workers.dev 照樣可用。退回：拿掉 routes 重新 deploy、把舊 AEO Worker 路由加回去。
 //
 // 聯絡表單（worker/contact.mjs）：
-//   vars.CONTACT_MODE  preview＝檢查照做但不寄信（現在）；live＝寄信（正式上線時改）
+//   vars.CONTACT_MODE  preview＝檢查照做但不寄信；live＝寄信（2026-12-03 正式上線起）
 //   vars.CONTACT_TO    收件信箱，逗號分隔多個（Tiffany 2026-11-13 回「依照原本的」；黃老闆 2026-11-14 定：照用現在官網上 Frank 的信箱）
 //   vars.CONTACT_FROM  寄件人，網域要先在 Resend 驗證。2026-12-01 起用梵亞已驗證的 vai-marketing.com：Resend 免費方案網域數已滿，
 //                      這封只是寄給 Frank 的通知信，reply_to 是訪客信箱，所以不另外為 aquaskyplus.com 付費。
@@ -21,8 +21,12 @@
     "html_handling": "auto-trailing-slash",
     "run_worker_first": ["/api/*", "/*.php", "/LQCOL-PLUS", "/certification"]
   },
+  "routes": [
+    { "pattern": "aquaskyplus.com/*", "zone_name": "aquaskyplus.com" },
+    { "pattern": "www.aquaskyplus.com/*", "zone_name": "aquaskyplus.com" }
+  ],
   "vars": {
-    "CONTACT_MODE": "preview",
+    "CONTACT_MODE": "live",
     "CONTACT_TO": "frankwang@aquasky.com.tw",
     "CONTACT_FROM": "AQUASKY Website <aquasky@vai-marketing.com>"
   }
