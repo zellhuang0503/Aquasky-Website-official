@@ -157,11 +157,10 @@ for (const page of PAGES) {
     });
     const group = graph.find((n) => n['@type'] === 'ProductGroup');
     const models = [...product.specs.carbonSteel, ...product.specs.stainlessSteel].map((m) => m.model);
+    // 2026-12-04 起不輸出 hasVariant（B2B 無價格，帶型號 Product 會被 GSC 商品摘要判無效）；型號改檢查頁面表格
     if (!group) fail(`${where}: ProductGroup missing`);
-    else {
-      const skus = (group.hasVariant || []).map((v) => v.sku);
-      if (skus.join() !== models.join()) fail(`${where}: JSON-LD skus ${skus} != ${models}`);
-    }
+    else if (group.hasVariant || group.offers) fail(`${where}: ProductGroup must not have hasVariant/offers`);
+    for (const m of models) if (!html.includes(`>${m}<`)) fail(`${where}: model ${m} not on page`);
     if (!graph.some((n) => n['@type'] === 'FAQPage' && n.mainEntity?.length === 7)) fail(`${where}: FAQPage with 7 questions missing`);
     for (const k of ['factoryPrecharge', 'maxWorkingPressure']) {
       if (!html.includes(product.specs.common[k])) fail(`${where}: ${k} "${product.specs.common[k]}" not on page`);
@@ -178,11 +177,8 @@ for (const page of PAGES) {
     if (!html.includes('class="pd-about-text')) fail(`${where}: about text block missing`);
     const group = graph.find((n) => n['@type'] === 'ProductGroup');
     if (!group) fail(`${where}: ProductGroup missing`);
-    else {
-      // 頁面有型號清單才輸出 hasVariant（zh 沒有清單就不標）
-      const expectVariants = content.showModels ? models.length : 0;
-      if ((group.hasVariant || []).length !== expectVariants) fail(`${where}: JSON-LD variants ${(group.hasVariant || []).length} != ${expectVariants}`);
-    }
+    // 2026-12-04 起不輸出 hasVariant（B2B 無價格，帶型號 Product 會被 GSC 商品摘要判無效）
+    else if (group.hasVariant || group.offers) fail(`${where}: ProductGroup must not have hasVariant/offers`);
     for (const e of content.edmImages || []) if (!html.includes(`src="${e.src}"`) && !html.includes(`src="${e.src.replace(/\.(png|jpe?g)$/i, '.webp')}"`)) fail(`${where}: DM image ${e.src} not on page`);   // 圖片瘦身後 src 可能已改成同名 webp
     // 產品規格段落（DM 圖文字轉成網頁文字，src/data/edm-specs.json）：每個型號列與每項材質性能都要在頁面上
     const edm = edmSpecs.series[page.classic.id];
