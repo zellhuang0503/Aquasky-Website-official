@@ -156,7 +156,7 @@ cd "E:\CascadeProjects\Aquasky Websit official\site"; npm run build; npx wrangle
 
 - hreflang 逐頁對應（舊站全部指首頁，是 SEO 錯誤）。
 - 型號統一寫 `LQC-3`（舊站 `LQC- 3`、`LQC -12` 空格亂）；下載連結「Brchure」錯字改成「Brochure」；THERMAL-PLUS 大圖 alt「HERMAL-PLUS」改成「THERMAL-PLUS」。
-- JSON-LD：舊站每個系列頁 `<head>` 自己有一段 Product（另有 AEO Worker 從外面注入的）。新站：照抄頁把那段 Product 原樣搬來；資料化的頁（LQCOL、7 個經典頁）改輸出 ProductGroup（含型號）取代它；全站另有 Organization、WebSite、BreadcrumbList，LQCOL 有 FAQPage。
+- JSON-LD：舊站每個系列頁 `<head>` 自己有一段 Product（另有 AEO Worker 從外面注入的）。新站：照抄頁把那段 Product 原樣搬來；資料化的頁（LQCOL、7 個經典頁）改輸出 ProductGroup（系列層級，2026-12-04 起不帶 hasVariant 型號：Google 商品摘要要求型號要有 offers／review／aggregateRating，B2B 無價格會被 GSC 判無效）取代它；全站另有 Organization、WebSite、BreadcrumbList，LQCOL 有 FAQPage。
 - 每頁只有一個 `<h1>`：首頁 h1 是字標圖（同舊站）；系列頁舊站有兩個 h1（色條一個、標題圖又包一個），新站標題圖改用 `<div class="h1-1">`。
 - 西／法／俄／阿（es／fr／ru／ar，2026-11-26 起在本機建置，**還沒部署**）：舊站本來就有的頁照搬舊站該語系原文（首頁、11 個系列頁、16 個照抄頁、6 張認證單頁、新聞 62＋影片 11 篇與列表），verify 逐字比封存。跟舊站不同的只有下面這些：
   - 客戶指定改字同 en／zh 一起套：保固一律 5 年（FAQ 保固題、FAQ 與 RO-PLUS 的 description、LQCOL 新聞「3 年」）、認證總覽 WRAS 那格補「認證連結」按鈕（舊站這格有空的按鈕容器）。正文改字記在 `client-text-edits.json`；新句是 AI 譯（內容檔 `_note` 有寫、FAQ 的 `status` 改 `draft-ai`）。
@@ -208,7 +208,7 @@ cd "E:\CascadeProjects\Aquasky Websit official\site"; npm run build; npx wrangle
 - 新聞明細手機版：8 篇正文有固定寬度的表格或 iframe，舊站會把整頁撐寬（390 寬變 515～815）；新站在 site.css 讓 `#news-container #ImgAutoResponsive` 橫向捲、iframe max-width 100%，桌機版面不變。
 - 聯絡表單：舊站驗證碼那一列（*CODE＋recode.php 圖）與 csrf 隱藏欄位拿掉，換成 Cloudflare Turnstile 框（送出鈕上方）；鈕下方多一行狀態訊息、另加看不見的蜜罐欄（都由 contact-form.js 載入後補上，表單 HTML 不變）；送出改打 `/api/contact`（整體規劃 §7.2；細節見「聯絡表單與舊網址轉址」）。
 - 下載頁有 6 張國旗圖檔名是非英文（例如 Україна.jpg），封存裡是百分比編碼，複製腳本兩種寫法都認；`--fetch-missing` 可從線上舊站補封存沒有的檔。
-- 中文經典系列頁頁面上沒有型號清單（同舊站），所以 JSON-LD 的 ProductGroup 不帶 hasVariant；英文頁才有（結構化資料只標頁面看得到的東西）。
+- 系列頁 JSON-LD 的 ProductGroup 一律不帶 hasVariant（2026-12-04，GSC 商品摘要「hasVariant.offers」警告）；型號的 Product 只在各自明細頁輸出，且都不放 offers（不捏造價格）。
 - 舊站 HYDRO-PLUS 頁與英文 accessories 頁 HTML 各少關一個 div（頁尾被吃進去）；新站不照抄這個錯（照抄模板會自動補上）。
 - 照抄頁搬回的舊站 Product JSON-LD 原本夾一個 `breadcrumb`（schema.org 的 Product 沒有這個屬性，Google 不讀，而且名稱跟選單對不上）；新站拿掉它，全站只有 @graph 頂層一份 BreadcrumbList，名稱用選單字樣（黃老闆 2026-10-24 決定留一份）。
 - 經典系列頁舊站的型號 `.pd_item_margin` 包裝、每列欄數（PUMPLUS 橫式 col-md-4）、MEGA 標題圖外面多出的 `<p>` 間距，都照舊站逐頁存在資料檔（`titleBlock`、`colClass`、`itemWrapper`）。

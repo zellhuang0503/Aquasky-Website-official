@@ -28,11 +28,8 @@ const colon = lang === 'zh' ? '：' : ': ';
 const answerPrefix = lang === 'zh' ? 'A：' : 'A:';
 const downloads = product.downloads.map((dl) => ({ ...dl, title: dl.key === 'brochure' ? c.downloads.brochure : c.downloads.manual }));
 
-// JSON-LD：ProductGroup（系列）＋每個型號一個 Product；FAQPage。數字全部從 product JSON 來，跟表格同一份。
-const allModels = [
-  ...product.specs.carbonSteel.map((m) => ({ ...m, material: s.captionCarbon, maxTemp: product.specs.common.maxWorkingTempCarbon })),
-  ...product.specs.stainlessSteel.map((m) => ({ ...m, material: s.captionStainless, maxTemp: product.specs.common.maxWorkingTempStainless })),
-];
+// JSON-LD：ProductGroup（系列）＋FAQPage。2026-12-04 拿掉 hasVariant（每個型號一個 Product）：Google 商品摘要要求變化版本
+// 帶 offers／review／aggregateRating，B2B 沒價格沒評價會被 GSC 判無效。型號規格照樣在頁面表格（HTML）裡。
 const productGroup = {
   '@type': 'ProductGroup',
   '@id': `${pageUrl}#series`,
@@ -44,24 +41,6 @@ const productGroup = {
   manufacturer: { '@id': `${site}/#organization` },
   productGroupID: product.series,
   variesBy: ['https://schema.org/size', 'https://schema.org/material'],
-  hasVariant: allModels.map((m) => ({
-    '@type': 'Product',
-    name: `${brand.brand} ${product.series} ${m.model}`,
-    sku: m.model,
-    model: m.model,
-    material: m.material,
-    size: `${m.volumeL} L`,
-    weight: { '@type': 'QuantitativeValue', value: Number(m.netWeightKg), unitCode: 'KGM' },
-    additionalProperty: [
-      { '@type': 'PropertyValue', name: s.columns.volume, value: Number(m.volumeL), unitCode: 'LTR' },
-      { '@type': 'PropertyValue', name: s.columns.diameter, value: Number(m.diameterCm), unitCode: 'CMT' },
-      { '@type': 'PropertyValue', name: s.columns.height, value: Number(m.heightCm), unitCode: 'CMT' },
-      { '@type': 'PropertyValue', name: s.columns.connection, value: m.connection },
-      { '@type': 'PropertyValue', name: s.props.factoryPrecharge, value: product.specs.common.factoryPrecharge },
-      { '@type': 'PropertyValue', name: s.props.maxWorkingPressure, value: product.specs.common.maxWorkingPressure },
-      { '@type': 'PropertyValue', name: s.props.maxWorkingTemp, value: m.maxTemp },
-    ],
-  })),
 };
 const faqPage = {
   '@type': 'FAQPage',

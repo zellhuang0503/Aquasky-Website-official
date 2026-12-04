@@ -20,7 +20,6 @@ const d = t(lang);
 const site = brand.url;
 const pageUrl = `${site}/${lang}${product.path}`;
 const seriesLabel = (d.nav as Record<string, string>)[product.series] ?? product.series;
-const allModels = product.groups.flatMap((g) => g.models);
 
 const productGroup = {
   '@type': 'ProductGroup',
@@ -33,16 +32,8 @@ const productGroup = {
   manufacturer: { '@id': `${site}/#organization` },
   productGroupID: product.series,
   variesBy: ['https://schema.org/size'],
-  // 頁面上沒有型號清單的語系（舊站 zh）不輸出 hasVariant，結構化資料只標頁面看得到的東西
-  ...(c.showModels ? { hasVariant: allModels.map((m) => ({
-    '@type': 'Product',
-    name: `${brand.brand} ${product.series} ${m.model}`,
-    sku: m.model,
-    model: m.model,
-    image: `${site}${m.image}`,
-    ...(m.volumeL !== null ? { size: `${m.volumeL} L` } : {}),
-    url: `${site}/en${m.detailPath}`,
-  })) } : {}),
+  // 2026-12-04 拿掉 hasVariant：Google 商品摘要要求每個型號（變化版本）都要有 offers／review／aggregateRating，
+  // B2B 詢價沒有價格也沒有評價，帶 hasVariant 會讓 GSC 判成無效項目。型號各自的明細頁已有 Product，這裡只留系列層級。
 };
 const breadcrumbs = [
   { name: d.common.breadcrumbHome, path: '' },
