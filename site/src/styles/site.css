@@ -45,6 +45,12 @@ html[lang="en"] #home-container-04 .ca_txt { height: auto; min-height: 50px; }
    新站讓正文在自己的框裡橫向捲、影片最多跟框一樣寬。桌機 1140 寬放得下，版面不變。 */
 #news-container #ImgAutoResponsive { overflow-x: auto; }
 #news-container #ImgAutoResponsive iframe { max-width: 100%; }
+/* 新文章（build-news-article.mjs）的規格表：客戶原稿是圖片（深藍表頭、斑馬紋、置中），網站改成真的表格。不換行，手機在內文框裡橫向捲 */
+#news-container #ImgAutoResponsive table.news-spec-table { border-collapse: collapse; margin: 0 0 20px; }
+#news-container #ImgAutoResponsive table.news-spec-table th, #news-container #ImgAutoResponsive table.news-spec-table td { padding: 6px 14px; text-align: center; white-space: nowrap; border-bottom: 1px solid #dfe6ee; }
+#news-container #ImgAutoResponsive table.news-spec-table th { background: #1b4d6b; color: #fff; font-weight: bold; }
+#news-container #ImgAutoResponsive table.news-spec-table tbody tr:nth-child(even) { background: #eef3f8; }
+#news-container #ImgAutoResponsive table.news-spec-table td:first-child { font-weight: bold; }
 /* 英文產品明細 68 頁正文裡的 YouTube iframe（width=560）同樣會在手機撐寬整頁；桌機 560 < 欄寬不受影響 */
 .pd-text-2 iframe { max-width: 100%; }
 /* 單張認證頁 10 頁的證書大圖是 inline 寬高（500～848px），手機會撐寬整頁（舊站同）；限欄寬、高度跟著等比。桌機 1280 只有 600px 的 WaterMark 兩張縮成 570 */

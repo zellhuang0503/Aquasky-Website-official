@@ -1,0 +1,52 @@
+{
+  "title": "EPA Clarifies RO Water Efficiency Testing Under WaterSense in 2026",
+  "titleSuffix": "｜Aquasky",
+  "description": "EPA's August 2026 WaterSense clarifications for RO systems: testing guidance, the 30% efficiency benchmark, and choosing AQUASKY RO storage tanks.",
+  "lead": "EPA’s August 2026 WaterSense clarifications bring renewed attention to water efficiency in reverse osmosis (RO) systems. This article explores the updated testing guidance, practical water-saving benchmarks, and the role of pressurized storage tanks in dependable treated-water delivery, with insights into selecting suitable AQUASKY RO storage tanks.",
+  "sourceLabel": "Source: ",
+  "blocks": [
+    ["p", "The U.S. Environmental Protection Agency (EPA) issued two technical clarifications relating to its WaterSense specification for point-of-use reverse osmosis (RO) systems. Building on the specification introduced in November 2024, the August 2026 guidance clarifies existing testing requirements and how product performance information is presented, without changing the established efficiency criteria."],
+    ["p", "RO treatment is widely used in household filtration, office drinking-water facilities, cafés, restaurant kitchens, schools, and shared public spaces. These applications differ in water demand, operating schedules, and storage requirements. As a result, balancing treatment capacity, water consumption, and available storage remains an important consideration when designing or selecting an RO system."],
+    ["fig", "fig1", "Figure 1. Drinking water dispensed at a kitchen faucet."],
+    ["h2", "1. Understanding RO Water Efficiency and Wastewater Ratios"],
+    ["p", "During filtration, the RO membrane separates incoming water into a treated-water stream and a concentrate stream that is discharged. EPA reports that typical point-of-use RO units may discharge five liters or more for every liter of treated water. WaterSense-labeled systems, by comparison, must achieve at least 30% water efficiency under the applicable test procedure—approximately 2.3 liters of reject water per liter of treated water at that threshold."],
+    ["p", "The difference is visible in a simple comparison. To deliver 10 liters of treated water, a system operating at a 5:1 reject-to-product ratio uses roughly 60 liters of feed water. A system operating at 30% efficiency needs about 33.3 liters of feed water for the same output. These simplified water-balance calculations help explain the practical meaning of the efficiency rating."],
+    ["fig", "fig2", "Figure 2. How a point-of-use RO system separates treated water from reject water.", "epaSpec", "U.S. EPA, WaterSense RO Specification Supporting Statement, Figure 1"],
+    ["h2", "2. What Annual Water Savings Mean in Practice"],
+    ["p", "EPA estimates that replacing a typical point-of-use RO system with a WaterSense-labeled model can save more than 3,100 U.S. gallons (approximately 11,700 liters) of water annually on average. Its estimate uses a household-use scenario and specified system-efficiency assumptions, so actual results vary with demand and equipment. The estimate offers a useful comparison of system water demand under the stated assumptions."],
+    ["h2", "3. EPA’s 2026 Clarifications and System-Level Testing"],
+    ["p", "EPA’s August 2026 clarifications help manufacturers apply the existing WaterSense specification more consistently. They address technical language associated with efficiency testing and provide an additional way to present required performance information in packaging and other product documentation. For buyers, clearer reporting helps connect an efficiency percentage to the amount of incoming water needed to produce treated water."],
+    ["p", "WaterSense considers the efficiency and treatment performance of an eligible, complete point-of-use RO system under defined test conditions. The requirements also address membrane life, baseline total dissolved solids (TDS) reduction and verification of additional contaminant-reduction claims. That system-level approach provides the context for considering how the membrane, controls and water-storage arrangement work together."],
+    ["fig", "fig3", "Figure 3. EPA WaterSense label for qualifying, independently certified products.", "epaLabel", "U.S. EPA, The WaterSense Label"],
+    ["p", "The established efficiency benchmark remains in place. A system’s reported efficiency reflects its tested operating configuration, including water that reaches the user and water sent to the drain. This makes comparison more meaningful than relying on a membrane-only figure or an isolated component specification."],
+    ["h2", "4. How Pressurized Storage Supports RO Water Delivery"],
+    ["p", "Many RO systems collect treated water in a pre-pressurized storage tank because the membrane may produce water more slowly than the short-term volume requested at a faucet. Stored water can therefore be dispensed promptly when someone fills bottles, prepares drinks or draws several servings within a short period. Where the dispensing arrangement permits, water already in the tank may also remain available during a power interruption."],
+    ["p", "As the tank fills, internal pressure gradually increases. This stored pressure is what helps deliver water to the faucet, but it also interacts with the membrane’s production conditions. A correctly selected automatic shut-off valve stops production when the designated tank pressure is reached; in some designs, a permeate pump can limit the effect of tank back pressure. A booster pump serves a different purpose by increasing the feed pressure ahead of the RO membrane. Their roles differ, and their selection depends on the complete system design."],
+    ["fig", "fig4", "Figure 4. An under-sink RO installation with a separate pressurized storage tank."],
+    ["h2", "5. Matching Storage Tank Specifications to System Needs"],
+    ["p", "For installers and system designers, storage-tank selection starts with the intended draw-off pattern and available space. Capacity, connection dimensions, factory pre-charge and operating limits all affect integration with the rest of the RO equipment. Nominal tank volume refers to the vessel’s total capacity; the amount of water available for dispensing depends on system pressures and the usable drawdown. A suitable tank is one that fits the operating requirements while providing a practical reserve of treated water between filtration cycles."],
+    ["h2", "6. AQUASKY RO-PLUS Models and Stainless-Steel Options"],
+    ["p", "AQUASKY manufactures pressurized storage tanks for compatible RO equipment. The standard RO-PLUS line covers total tank capacities from 3 to 160 liters, with different footprints and connection sizes for installations ranging from compact drinking-water equipment to larger commercial RO storage arrangements. Figure 5 shows seven selected standard models; Table 1 summarizes the complete standard-model lineup together with the two PREMIUM-PLUS stainless-steel alternatives."],
+    ["fig", "fig5", "Figure 5. Selected standard AQUASKY RO-PLUS models arranged from smaller to larger nominal size."],
+    ["tableTitle", "Table 1. AQUASKY Reverse Osmosis Storage Tank Models and Dimensions"],
+    ["table"],
+    ["p", "The standard RO-PLUS data sheet specifies a 304 stainless-steel water connector, FDA-grade polypropylene liner and heavy-duty butyl-rubber diaphragm. It also lists a factory nitrogen pre-charge of 7–10 PSI, a maximum working pressure of 100 PSI (7 bar) and a maximum working temperature of 90°C (194°F). These values describe tank limits and construction; installation settings must also respect the requirements of the complete RO equipment."],
+    ["p", "For installations where moisture, frequent cleaning or exterior corrosion resistance influence equipment selection, AQUASKY offers the ROT-4SS (18 L) and ROT-6SS (24 L). Their mirror-polished 304 stainless-steel shells provide a distinct material and finish option for commercial kitchens, café beverage stations, restaurant drink counters and food-service equipment areas. They are also worth considering where humid conditions or coastal exposure place additional demands on the exterior finish, with final suitability determined by the application and maintenance environment. Featured in the PREMIUM-PLUS series, both 304 stainless-steel models come with a factory pre-charge set at 7-10 PSI."],
+    ["h2", "7. Bringing Water Efficiency and Storage Selection Together"],
+    ["p", "EPA’s 2026 clarifications underline the importance of consistent, verifiable water-efficiency information when comparing complete RO systems. While filtration performance determines water treatment efficiency, a properly selected storage tank helps ensure dependable treated-water delivery according to system requirements."],
+    ["p", "For RO manufacturers, distributors and installers, AQUASKY offers a range of reverse osmosis storage tanks, including RO-PLUS models and stainless-steel options."],
+    ["p", "Explore our products or contact us for technical support and product inquiries."],
+    ["links"]
+  ],
+  "table": {
+    "head": ["Model", "Volume (L)", "Shell", "Diameter (cm)", "Height (cm)", "Connection"],
+    "coated": "Coated steel",
+    "stainless": "304 stainless"
+  },
+  "links": {
+    "website": "AQUASKY Website:",
+    "websiteUrl": "https://aquaskyplus.com/",
+    "product": "RO-PLUS Product Line:",
+    "sales": "Sales & Technical Inquiries:"
+  }
+}

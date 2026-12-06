@@ -16,6 +16,7 @@ const product = JSON.parse(readFileSync(join(root, 'src/data/products/lqcol-plus
 const clientTextEdits = JSON.parse(readFileSync(join(root, 'src/data/client-text-edits.json'), 'utf8')).edits;
 const edmSpecs = JSON.parse(readFileSync(join(root, 'src/data/edm-specs.json'), 'utf8'));
 import { loadFaq, plainOf as faqPlain, answerPlain as faqAnswerPlain } from './build-faq.mjs';
+import { articleTexts } from './build-news-article.mjs';
 const faqMeta = JSON.parse(readFileSync(join(root, '../translation/faq-2026-11-26/meta.json'), 'utf8'));
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const stage = process.env.SITE_STAGE === 'production' ? 'production' : 'preview';
@@ -52,6 +53,8 @@ for (const l of newsLists) {
   const dir = join(root, 'src/content/news', l.lang, l.category);
   for (const f of readdirSync(dir)) if (f.endsWith('.json')) newsArticles.push(JSON.parse(readFileSync(join(dir, f), 'utf8')));
 }
+// 新文章（客戶直接交稿、封存裡沒有）：明細與所在列表不跟封存比（見下面 isNewArticle／listHasNew）
+const newArticleSlugs = new Set(newsArticles.filter((a) => a.textSource).map((a) => `${a.lang}/${a.category}/${a.slug}`));
 const htmlLangOf = (code) => Object.fromEntries(LANGS)[code];
 const NEWS_PAGES = [
   ...newsLists.flatMap((l) => Array.from({ length: l.pageCount }, (_, i) => i + 1).map((n) => {
@@ -257,7 +260,56 @@ for (const page of PAGES) {
     const mainText = (html.match(/<main id="main">([\s\S]*?)<\/main>/)?.[1] ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
     for (const t of page.legacy.newPage.mustContain) if (!mainText.includes(t)) fail(`${where}: new page missing required text「${t}」(${page.legacy.newPage.source.slice(0, 40)})`);
   }
-  if ((page.legacy && !page.legacy.textSource && !page.legacy.newPage) || page.newsList || page.newsArticle) {
+  // 新文章（textSource，客戶直接交稿、封存裡沒有）：整個 <main> 改跟原稿比——內文是原稿每一段依序、沒有多出來的字；
+  // 內文框外只能是標題帶、h4、日期、標題、返回鈕。
+  // 列表含新文章時整個分類的頁都位移一格、封存比不了：改成把「該有的字」依序扣掉——每篇的日期＋標題＋摘要＋more、
+  // 右欄、標題帶、兩個 h4——剩下只能是分頁列的頁碼（1…pageCount 都要在）。多一段字、少一篇、分頁列不見都會 fail。
+  const isNewArticle = page.newsArticle?.textSource;
+  const listHasNew = page.newsList && page.newsList.order.some((s) => newArticleSlugs.has(`${page.newsList.lang}/${page.newsList.category}/${s}`));
+  if (isNewArticle || listHasNew) {
+    const norm = (s) => decode(s.replace(/<!--[\s\S]*?-->/g, '').replace(/<script[\s\S]*?<\/script>/g, '').replace(/<\/?span[^>]*>/g, '').replace(/<[^>]+>/g, ' ')).replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+    const mainHtml = html.match(/<main id="main">([\s\S]*?)<\/main>/)?.[1] ?? '';
+    // 依序把 texts 從 rest 扣掉，回傳剩下的字（去空白）；找不到就 fail
+    const subtract = (rest, texts, what) => {
+      let extra = '';
+      for (const t of texts) {
+        const n = norm(t);
+        const i = rest.indexOf(n);
+        if (i < 0) { fail(`${where}: ${what} missing or out of order「${n.slice(0, 50)}」`); continue; }
+        extra += rest.slice(0, i) + ' ';
+        rest = rest.slice(i + n.length);
+      }
+      return (extra + rest).replace(/\s+/g, ' ').trim();
+    };
+    if (isNewArticle) {
+      const a = page.newsArticle;
+      const dir = join(root, '..', a.textSource);
+      const meta = JSON.parse(readFileSync(join(dir, 'meta.json'), 'utf8'));
+      const d = JSON.parse(readFileSync(join(dir, `${page.code}.json`), 'utf8'));
+      const l = newsLists.find((x) => x.lang === a.lang && x.category === a.category);
+      const bodyRe = /(<div id="ImgAutoResponsive"[^>]*>)([\s\S]*?)(<\/div>)/;
+      const extraBody = subtract(norm(mainHtml.match(bodyRe)?.[2] ?? ''), articleTexts(meta, d, page.code), 'new article text');
+      if (extraBody) fail(`${where}: new article body has text that is not in the source「${extraBody.slice(0, 80)}」`);
+      // 來源標籤與連結之間不能多空白（zh「資料來源：」後直接接連結）
+      if (!mainHtml.includes(`${esc(d.sourceLabel)}<a `)) fail(`${where}: source label not directly followed by its link`);
+      const extraFrame = subtract(norm(mainHtml.replace(bodyRe, '$1$3')), [a.title, l.titleBand, l.h4Detail, a.dateText, a.title, l.backLabel], 'new article frame text');
+      if (extraFrame) fail(`${where}: new article page has unexpected text outside the body「${extraFrame.slice(0, 80)}」`);
+    } else {
+      const l = page.newsList;
+      const texts = [l.titleBand, l.titleBand, l.h4Recent];
+      for (const s of l.order.slice((page.newsPage - 1) * 5, page.newsPage * 5)) {
+        const a = newsArticles.find((x) => x.lang === l.lang && x.category === l.category && x.slug === s);
+        if (!a) { fail(`${where}: list item「${s}」has no article file`); continue; }
+        texts.push(a.dateText, a.title, a.excerptHtml, l.moreLabel);
+      }
+      const afterItems = subtract(norm(mainHtml), texts, 'list text');
+      const afterSide = subtract(afterItems, [l.h4Side, ...l.sidebar.flatMap((sb) => [sb.dateText, sb.title])], 'sidebar text');
+      // 剩下只能是分頁列（舊站字樣：«Previous 1 2 … N »Next；六語都一樣），一字不差
+      const pager = `«Previous ${Array.from({ length: l.pageCount }, (_, i) => i + 1).join(' ')} »Next`;
+      const got = afterSide.replace(/&laquo;/g, '«').replace(/&raquo;/g, '»');
+      if (got !== pager) fail(`${where}: list page leftover text is not exactly the pagination「${got.slice(0, 80)}」`);
+    }
+  } else if ((page.legacy && !page.legacy.textSource && !page.legacy.newPage) || page.newsList || page.newsArticle) {
     // 照抄型：<main> 的純文字要跟封存舊頁 </header>…<footer 之間的純文字一字不差
     const archived = archivedPage(page.code, page.legacy ? page.legacy.path : page.path);
     if (!archived) fail(`${where}: archived page not found for text comparison`);
