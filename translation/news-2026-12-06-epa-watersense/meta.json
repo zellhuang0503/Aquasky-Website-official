@@ -1,0 +1,148 @@
+{
+  "_note": "溢康 2026-12-06 交的新文章（docx：English_／Chinese_EPA Clarifies RO Water Efficiency Testing Under WaterSense in 2026 11.30.26.docx）。en、zh 照客戶原文；es／fr／ru／ar 是梵亞 AI 翻譯（draft-ai，未經母語審稿）。改字改這個資料夾的 <lang>.json，再跑 node scripts/build-news-article.mjs news-2026-12-06-epa-watersense。表 1 原稿是圖片（table1-*-original.png），網站改成真的表格，數字照圖抄。 en／zh 的 meta description 與標題後綴（｜Aquasky、｜溢康 Aquasky）不在客戶 docx 裡，是梵亞照站上慣例補的。小數點一律用 .、千分位用 ,（同 lqcol-plus/do-not-translate.md）。",
+  "source": "client-docx 2026-12-06 (EPA Clarifies RO Water Efficiency Testing Under WaterSense in 2026 11.30.26)",
+  "category": "INDUSTRY",
+  "dateText": "12 06 2026",
+  "datePublished": "2026-12-06T12:00:00+0800",
+  "slugs": {
+    "en": "epa-watersense-ro-water-efficiency-testing-2026-aquasky-eng",
+    "zh": "epa-watersense-ro-water-efficiency-testing-2026-aquasky-ch",
+    "es": "epa-watersense-ro-water-efficiency-testing-2026-aquasky-es",
+    "fr": "epa-watersense-ro-water-efficiency-testing-2026-aquasky-fr",
+    "ru": "epa-watersense-ro-water-efficiency-testing-2026-aquasky-ru",
+    "ar": "epa-watersense-ro-water-efficiency-testing-2026-aquasky-ar"
+  },
+  "status": {
+    "en": "approved",
+    "zh": "approved",
+    "es": "draft-ai",
+    "fr": "draft-ai",
+    "ru": "draft-ai",
+    "ar": "draft-ai"
+  },
+  "cover": "/upfile/Images/news/20261206_epa-watersense-ro_aquasky.png",
+  "images": {
+    "fig1": "/upfile/Images/news/20261206_epa-watersense-ro_fig1.png",
+    "fig2": {
+      "default": "/upfile/Images/news/20261206_epa-watersense-ro_fig2-en.png",
+      "zh": "/upfile/Images/news/20261206_epa-watersense-ro_fig2-zh.png"
+    },
+    "fig3": "/upfile/Images/news/20261206_epa-watersense-ro_fig3.jpg",
+    "fig4": "/upfile/Images/news/20261206_epa-watersense-ro_fig4.jpg",
+    "fig5": "/upfile/Images/news/20261206_epa-watersense-ro_fig5.png"
+  },
+  "links": {
+    "epaSpec": "https://www.epa.gov/system/files/documents/2024-11/ws-products-ro-systems-spec-supporting-statement_508.pdf",
+    "epaLabel": "https://www.epa.gov/watersense/watersense-label",
+    "email": "frankwang@aquasky.com.tw"
+  },
+  "tableRows": [
+    [
+      "ROT-1",
+      "3",
+      "coated",
+      "14.0",
+      "19.6",
+      "1/4\" NPT"
+    ],
+    [
+      "ROT-2",
+      "8",
+      "coated",
+      "20.3",
+      "28.7",
+      "1/4\" NPT"
+    ],
+    [
+      "ROT-3",
+      "12",
+      "coated",
+      "22.9",
+      "34.3",
+      "1/4\" NPT"
+    ],
+    [
+      "ROT-4",
+      "18",
+      "coated",
+      "28.0",
+      "34.6",
+      "1/4\" NPT"
+    ],
+    [
+      "ROT-4SS",
+      "18",
+      "stainless",
+      "27.5",
+      "34.0",
+      "1/4\" NPT"
+    ],
+    [
+      "ROT-6",
+      "24",
+      "coated",
+      "29.0",
+      "39.3",
+      "1/4\" NPT"
+    ],
+    [
+      "ROT-6SS",
+      "24",
+      "stainless",
+      "27.5",
+      "40.0",
+      "1/4\" NPT"
+    ],
+    [
+      "ROT-10",
+      "40",
+      "coated",
+      "35.5",
+      "44.2",
+      "1/4\" NPT"
+    ],
+    [
+      "ROT-14",
+      "60",
+      "coated",
+      "39.0",
+      "60.4",
+      "3/4\" NPT"
+    ],
+    [
+      "ROT-20",
+      "80",
+      "coated",
+      "39.0",
+      "78.5",
+      "3/4\" NPT"
+    ],
+    [
+      "ROT-28",
+      "100",
+      "coated",
+      "43.0",
+      "76.3",
+      "1\" NPT"
+    ],
+    [
+      "ROT-34",
+      "130",
+      "coated",
+      "55.0",
+      "79.2",
+      "1-1/4\" NPT"
+    ],
+    [
+      "ROT-44",
+      "160",
+      "coated",
+      "55.0",
+      "93.3",
+      "1-1/4\" NPT"
+    ]
+  ],
+  "imageMaxWidth": {
+    "fig3": 340
+  }
+}

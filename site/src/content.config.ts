@@ -203,6 +203,8 @@ const news = defineCollection({
     slug: z.string().regex(/^[A-Za-z0-9._-]+$/),
     path: sitePath.regex(/^\/(news-detail|videos-detail)\//),
     status,
+    /** 新文章（客戶直接交稿、舊站沒有）：原稿資料夾（translation/<名稱>），scripts/build-news-article.mjs 產生；verify 跟原稿比，不跟封存比 */
+    textSource: z.string().regex(/^translation\/[A-Za-z0-9._-]+$/).optional(),
     /** 舊站列表與明細顯示的日期字樣，MM DD YYYY，照抄 */
     dateText: z.string().regex(/^\d\d \d\d \d{4}$/),
     // 舊站影片的 Article 沒有 datePublished
