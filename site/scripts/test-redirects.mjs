@@ -83,7 +83,20 @@ test('news-detail.php：找不到的 sid → 該語系新聞列表', () => {
   assert.equal(r('/news-detail.php?sid=99999'), '/en/news/INDUSTRY');
   assert.equal(r('/news-detail.php'), '/en/news/INDUSTRY');
   assert.equal(r('/news-detail.php?sid=abc&lang=zh'), '/zh/news/INDUSTRY');
-  assert.equal(r('/news-detail.php?sid=42&cid=2&page=1&lang=ru'), '/ru/news/INDUSTRY'); // ru 還沒建
+  assert.equal(r('/news-detail.php?sid=999&lang=fr'), '/fr/news/INDUSTRY');
+});
+
+test('news-detail.php：es／fr／ru／ar 也一篇對一篇（2026-12-10 補上；GSC 實測舊 sid 與新 slug 尾碼吻合）', () => {
+  // fr 42 = 聚丙烯（PP）：舊網址 2026/4–5 在法語區有 2,864 次「polypropylène」曝光
+  assert.equal(r('/news-detail.php?sid=42&cid=2&page=1&lang=fr'), '/fr/news-detail/INDUSTRY/prsentation-du-polypropylne-pp-aquasky-42');
+  assert.equal(r('/news-detail.php?sid=42&lang=es'), '/es/news-detail/INDUSTRY/introduccin-al-polipropileno-pp-aquasky-42');
+  assert.equal(r('/news-detail.php?sid=42&cid=2&page=1&lang=ru'), '/ru/news-detail/INDUSTRY/pp-aquasky-42');
+  // es 4 = 壓力桶氣壓設定：舊網址有「tanque」系列查詢
+  assert.equal(r('/news-detail.php?sid=4&lang=es'), '/es/news-detail/INDUSTRY/cmo-establecer-una-presin-de-aire-correcta-dentro-de-su-tanque-de-presin-aquasky-4');
+  // ar 有自己一套編號（143–201），和 zh 重疊但是不同文章
+  assert.equal(r('/news-detail.php?sid=143&lang=ar-XA'), '/ar/news-detail/INDUSTRY/aquasky-143');
+  // en 42 是另一篇（AHR 展），不能跨語系
+  assert.equal(r('/news-detail.php?sid=42&lang=en'), '/en/news-detail/EXHIBITIONS/ahr-expo-2020aquasky-42');
 });
 
 test('videos-detail.php?sid=N → 影片明細', () => {
@@ -92,7 +105,8 @@ test('videos-detail.php?sid=N → 影片明細', () => {
   assert.equal(r('/videos-detail.php?sid=15&lang=en'), '/en/videos-detail/Aquasky-online-selection-toolsPressure-Tank-Pumplus-Aquasky');
   assert.equal(r('/videos-detail.php?sid=5&lang=zh'), '/zh/videos-detail/aquaskyaquasky-enterprise-corp-pump-tank-pressure-tankro-tank-water-storage-tank-5');
   assert.equal(r('/videos-detail.php?sid=99'), '/en/videos');
-  assert.equal(r('/videos-detail.php?sid=9&lang=fr'), '/fr/videos');
+  assert.equal(r('/videos-detail.php?sid=9&lang=fr'), '/fr/videos-detail/aquasky-painting-quality-inspectionro-tank-pressure-tank-pumplus-9');
+  assert.equal(r('/videos-detail.php?sid=99&lang=fr'), '/fr/videos');
   assert.equal(r('/videos-detail.php'), '/en/videos');
 });
 
@@ -175,17 +189,18 @@ test('不是舊網址的回 null', () => {
 
 test('對照表筆數', () => {
   const news = Object.values(redirectTable.newsBySid);
-  assert.equal(news.length, 188);
+  assert.equal(news.length, 200);
   assert.equal(news.filter((x) => x.en).length, 183);
   assert.equal(news.filter((x) => x.zh).length, 47);
+  for (const l of ['es', 'fr', 'ru', 'ar']) assert.equal(news.filter((x) => x[l]).length, 59, l);
   assert.equal(Object.keys(redirectTable.videosBySid).length, 11);
   assert.equal(Object.keys(redirectTable.productsBySid).length, 7);
   assert.equal(Object.keys(redirectTable.certificationBySid).length, 6);
   assert.deepEqual(SUPPORTED_LANGS, ['en', 'zh', 'es', 'fr', 'ru', 'ar']);
 });
 
-test('轉址表裡每個 en／zh 目標在 dist/ 都真的有頁', { skip: existsSync(dist) ? false : 'dist/ 不在，先 npm run build' }, () => {
-  const builtLangs = ['en', 'zh'];
+test('轉址表裡每個語系的目標在 dist/ 都真的有頁', { skip: existsSync(dist) ? false : 'dist/ 不在，先 npm run build' }, () => {
+  const builtLangs = SUPPORTED_LANGS;
   const targets = new Set();
   for (const lang of builtLangs) {
     targets.add(`/${lang}`);
