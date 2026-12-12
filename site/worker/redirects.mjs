@@ -24,6 +24,7 @@
 //  10. 選型工具的後端／列印頁（sizing.php、select_api*.php、printpdf*.php…）→ /<lang>/sel_tools；sel_contact.php → /<lang>/contact
 //  11. recode.php（驗證碼圖）→ null，讓它 404
 //  12. 其餘任何 .php（含子目錄裡的）→ /<lang>（兜底，lang 不明就是 /en）
+//  13. 沒有語系前綴的 /products-det/…、/accessories-det/… → /en/…（2026-12-12，選型工具內嵌路徑被 Google 抓成 404）
 //
 // 新聞／影片 sid 對照表由 src/content/news/<lang>/<CATEGORY>/*.json 掃出來（slug 結尾就是舊 sid），
 // 每個目標都在 dist/ 驗證過真的存在。六個語系都有對照（2026-12-10 補上 es/fr/ru/ar；
@@ -355,6 +356,13 @@ export function legacyRedirect(url) {
   const T = redirectTable;
 
   if (segments.length === 0) return null; // "/"、"/en"：新站本來就有，不是舊網址
+
+  // 沒有語系前綴的產品／配件明細 /products-det/<系列>/<型號> → /en/…（明細只有英文版）。
+  // 2026-12-12：選型工具頁內嵌的 JSON 寫 "path":"/products-det/…"（前端點擊時才補 /en），
+  // Googlebot 把這些字串當網址抓，GSC 出現一批 404；這裡統一 301 到 /en/ 版。
+  if (!pathLang && segments.length >= 2 && ['products-det', 'accessories-det'].includes(segments[0].toLowerCase())) {
+    return `/en/${segments[0].toLowerCase()}${url.pathname.slice(1 + segments[0].length)}`;
+  }
 
   const last = segments[segments.length - 1];
   const isPhp = /\.php$/i.test(last);

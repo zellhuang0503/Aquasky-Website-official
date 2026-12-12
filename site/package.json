@@ -16,7 +16,8 @@
     "test:tools": "node scripts/test-selection-tools.mjs",
     "test:worker": "node --test scripts/test-contact.mjs scripts/test-redirects.mjs",
     "verify": "node scripts/verify-dist.mjs",
-    "cf:preview": "wrangler dev --ip 127.0.0.1 --port 8788",
+    "cf:preview": "node scripts/cf-preview.mjs",
+    "check:deploy": "node scripts/check-deploy-stage.mjs",
     "cf:deploy": "wrangler deploy"
   },
   "dependencies": {

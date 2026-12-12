@@ -117,9 +117,16 @@ cd "E:\CascadeProjects\Aquasky Websit official\site"; npm run build; npx wrangle
 
 產品／配件明細 96 頁的 Product 結構化資料已由新站自己輸出（2026-11-30，`LegacyPage.astro`），不再靠舊 AEO Worker 注入。
 
+### 部署前自動檢查（2026-12-12 起）
+
+`wrangler.jsonc` 的 `build.command` 會在每次 `npx wrangler deploy`（和 `wrangler dev`）前先跑 `scripts/check-deploy-stage.mjs`：`dist/robots.txt` 若是整站 `Disallow: /`、或 `/en`、`/zh`、`/en/products` 有 noindex，就**停止部署**。起因：2026-12-04 晚上一次部署用了預覽階段的 dist，正式站 robots.txt 擋全站約兩天（12-06 下午才恢復），GSC 多出 74 頁 robots 封鎖、那段時間也沒有 GA。
+
+- 正式部署一律：`$env:SITE_STAGE='production'; npm run build; npm run verify; npx wrangler deploy`。
+- 本機預覽用預覽版 dist：`npm run cf:preview`（會設 `ALLOW_PREVIEW_DIST=1` 放行）。手動檢查：`npm run check:deploy`。
+
 ## 聯絡表單與舊網址轉址（`worker/`，2026-11-05）
 
-`wrangler.jsonc` 的 `main` 指到 `worker/index.mjs`；`assets.run_worker_first` 只列 `/api/*`、`*.php`、`/LQCOL-PLUS`、`/certification`，其他請求不經 Worker（免費額度每天 10 萬次 Worker 請求，靜態檔不算）。
+`wrangler.jsonc` 的 `main` 指到 `worker/index.mjs`；`assets.run_worker_first` 只列 `/api/*`、`*.php`、`/LQCOL-PLUS`、`/certification`、`/products-det/*`、`/accessories-det/*`（後兩條 2026-12-12 加：沒有語系前綴的明細網址 301 到 `/en/…`，因為選型工具頁內嵌的 JSON 路徑沒有語系、被 Google 抓成 404），其他請求不經 Worker（免費額度每天 10 萬次 Worker 請求，靜態檔不算）。
 
 **聯絡表單**（`/en/contact`、`/zh/contact`）：表單 HTML 照舊站一字不改，`public/js/contact-form.js` 載入後把送出改成 `fetch('/api/contact')`，並在送出鈕上面補 Cloudflare Turnstile 驗證框、下面補狀態訊息、再加一個看不見的蜜罐欄位。後端 `worker/contact.mjs`：同站來源檢查 → 欄位檢查（姓名／信箱／留言必填，長度照舊站 maxlength）→ 蜜罐 → Turnstile 伺服器端驗證 → 用 Resend 寄純文字信給 `CONTACT_TO`（逗號分隔多個），`reply_to` 是訪客信箱，客戶直接回信即可。不存資料庫、不重試：寄不出去回錯誤，畫面請訪客直接用本頁信箱來信。訊息文字在 `src/i18n/<lang>.json` 的 `contact`。
 
