@@ -55,6 +55,18 @@ test('文字頁 <name>.php → /<lang>/<name>（檔名不分大小寫，輸出�
   assert.equal(r('/news.php?lang=zh'), '/zh/news/INDUSTRY');
 });
 
+test('沒有語系前綴的產品／配件明細 → /en/…（選型工具內嵌路徑被 Google 抓成 404，2026-12-12）', () => {
+  assert.equal(r('/products-det/pumplus/APT-8'), '/en/products-det/pumplus/APT-8');
+  assert.equal(r('/products-det/pumplus/APT-1.3'), '/en/products-det/pumplus/APT-1.3');
+  assert.equal(r('/products-det/mega-plus/MEGA-240'), '/en/products-det/mega-plus/MEGA-240');
+  assert.equal(r('/products-det/thermal-plus/TP-18'), '/en/products-det/thermal-plus/TP-18');
+  assert.equal(r('/accessories-det/foo'), '/en/accessories-det/foo');
+  // 已經有語系前綴的不動；/products-det 本身（沒有型號）不轉
+  assert.equal(r('/en/products-det/pumplus/APT-8'), null);
+  assert.equal(r('/zh/products-det/pumplus/APT-8'), null);
+  assert.equal(r('/products-det'), null);
+});
+
 test('沒有語系前綴的乾淨路徑（只有 run_worker_first 列的兩條會進 Worker）→ /en/…；已是新站網址回 null', () => {
   assert.equal(r('/LQCOL-PLUS'), '/en/LQCOL-PLUS');
   assert.equal(r('/certification'), '/en/certification');

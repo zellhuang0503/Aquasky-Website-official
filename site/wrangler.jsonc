@@ -1,5 +1,5 @@
 // Cloudflare Workers 設定：把 Astro 產出的 dist/ 當靜態網站部署（Workers Static Assets），外加一支小 Worker（worker/index.mjs）
-// 只接 run_worker_first 列的路徑：聯絡表單 API、舊站 .php 網址與兩個無語系前綴網址的 301 轉址；其餘請求不經 Worker、直接回靜態檔。
+// 只接 run_worker_first 列的路徑：聯絡表單 API、舊站 .php 網址、無語系前綴網址（/LQCOL-PLUS、/certification、/products-det/*、/accessories-det/*）的 301 轉址；其餘請求不經 Worker、直接回靜態檔。
 // 2026-12-03 正式切換：掛上 aquaskyplus.com 與 www 的 routes（舊 aquasky-edge-aeo Worker 路由已解除）；
 // 正式上線後關閉 workers.dev 預覽網址（避免與正式站重複內容）；要再開預覽改 workers_dev: true。退回：拿掉 routes 重新 deploy、把舊 AEO Worker 路由加回去。
 //
@@ -19,8 +19,12 @@
     "directory": "./dist",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
-    "run_worker_first": ["/api/*", "/*.php", "/LQCOL-PLUS", "/certification"]
+    "run_worker_first": ["/api/*", "/*.php", "/LQCOL-PLUS", "/certification", "/products-det/*", "/accessories-det/*"]
   },
+  // 每次 wrangler deploy／dev 前先跑：dist 若是預覽階段建置（robots.txt 整站 Disallow、頁面 noindex）就擋下，
+  // 避免 2026-12-04 晚上～12-06 那次「預覽版 dist 被部署到正式站」再發生（GSC 74 頁因此被 robots.txt 封鎖）。
+  // 本機預覽要用預覽版 dist 時跑 npm run cf:preview（會設 ALLOW_PREVIEW_DIST=1）。
+  "build": { "command": "node scripts/check-deploy-stage.mjs" },
   "workers_dev": false,
   "routes": [
     { "pattern": "aquaskyplus.com/*", "zone_name": "aquaskyplus.com" },
